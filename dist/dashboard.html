@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Silicon Oracle · SO-H100-v0.2.0 dashboard</title>
+<style>
+  :root{--bg:#f2efe7;--paper:#fbfaf6;--ink:#101010;--muted:#5f5b53;--faint:#d8d2c5;--line:#151515;--soft:#ebe5d8;--soft2:#f6f2e9;--green:#1f5a45;--blue:#213f66;--amber:#7a4d0f;--red:#762020;--mono:"SFMono-Regular",Consolas,Menlo,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+  .page{width:min(1180px,calc(100% - 42px));margin:0 auto;background:var(--paper);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-family:var(--mono);font-size:12px}
+  .brand{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-weight:700}
+  .mark{width:28px;height:28px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:11px;border:1px solid var(--line)}
+  section{padding:40px 24px;border-bottom:1px solid var(--line)}
+  .section-head{display:grid;grid-template-columns:260px 1fr;gap:42px;margin-bottom:26px}
+  .section-num{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  h2{margin:0;font-size:clamp(26px,3.2vw,40px);line-height:.96;letter-spacing:-.04em;max-width:820px}
+  h1{margin:0;font-size:clamp(44px,7vw,86px);line-height:.86;letter-spacing:-.06em;font-weight:850}
+  .eyebrow{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:18px}
+  .hero{padding:54px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .status{display:inline-block;border:1px solid var(--line);padding:3px 7px;font-family:var(--mono);text-transform:uppercase;font-size:11px;white-space:nowrap}
+  .good{background:#dfe8df;color:var(--green)}.warn{background:#eee1c8;color:var(--amber)}.bad{background:#ead9d7;color:var(--red)}.info{background:#dce3ee;color:var(--blue)}
+  .table-wrap{border:1px solid var(--line);overflow:auto}table{width:100%;border-collapse:collapse;background:var(--paper)}
+  th{text-align:left;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:12px;border-bottom:1px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid var(--faint);vertical-align:top;font-size:14px}
+  td.mono{font-family:var(--mono);font-size:13px}tr:last-child td{border-bottom:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{border:1px solid var(--line);background:var(--paper);padding:18px}
+  .panel h3{margin:0 0 14px;font-size:18px;letter-spacing:-.03em}
+  .row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:9px 0;border-bottom:1px solid var(--faint);font-family:var(--mono);font-size:13px}
+  .row:last-child{border-bottom:0}.row span{color:var(--muted)}
+  .chart-card{border:1px solid var(--line);background:var(--paper)}
+  .chart-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);color:var(--muted);font-size:12px;flex-wrap:wrap}
+  .chart{height:320px;position:relative;background:linear-gradient(to right,rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.06) 1px,transparent 1px);background-size:96px 60px;overflow:hidden}
+  svg{position:absolute;inset:0;width:100%;height:100%}
+  .axis{position:absolute;font-family:var(--mono);font-size:11px;color:var(--muted)}.axis.top{left:14px;top:10px}.axis.bottom{left:14px;bottom:10px}.axis.right{right:14px;bottom:10px}
+  .note{border:1px solid var(--line);background:var(--soft2);padding:16px;color:var(--muted);font-size:14px;margin-top:16px}
+  .note b{color:var(--ink)}
+  .redline{border-left:6px solid var(--red);padding:16px 20px;background:#ead9d7;margin-top:16px}
+  ul.warn-list{margin:0;padding-left:18px;font-family:var(--mono);font-size:13px;color:var(--amber)}
+  pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.7;white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:18px}
+  footer{padding:22px 24px;color:var(--muted);font-family:var(--mono);font-size:11px;background:var(--paper)}
+  @media(max-width:980px){.page{width:calc(100% - 22px)}.section-head,.two{grid-template-columns:1fr}}
+</style></head>
+<body><div class="page">
+  <nav class="nav">
+    <div class="brand"><div class="mark">SO</div><span>Silicon Oracle</span></div>
+    <div>SO-H100-v0.2.0 · methodology v0.2.0 · transactions-only</div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Completed Rental VWAP · H100_80GB_NA_ON_DEMAND</div>
+      <h1>$1.68<span style="font-size:.32em;color:var(--muted)"> / verified GPU-hr</span></h1>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:14px">SO-H100-DLV · 12 settled transactions · 12 providers · ±$0.45</div>
+    </div>
+    <div style="text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted)">
+      <div><span class="status warn">settlement_ready: false</span></div>
+      <div style="margin-top:10px"><span class="status warn">mixed</span> rights</div>
+      <div style="margin-top:10px">generated 2026-06-05T01:08:03.502Z</div>
+      <div style="margin-top:6px">basis: completed_settled_rental_transactions_only</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head"><div class="section-num">01 · The benchmark</div><h2>One number, built only from rentals that actually happened.</h2></div>
+    <div class="redline"><b>Transactions only.</b> Offers, asks and published list prices are not admitted. Anyone can post any price; only a settled rental is evidence that compute changed hands at a price. The benchmark is the volume-weighted average price of verified, completed rentals.</div>
+    <div class="note"><b>Why not Web2?</b> AWS / Azure / GCP / CoreWeave / Lambda publish list prices, and Vast.ai publishes offers — neither is transacted activity, and no public Web2 rental-transaction feed exists. So the transaction universe is on-chain DePIN settlement: Akash, io.net, Aethir.</div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">02 · History</div><h2>SO-H100-DLV over time.</h2></div>
+    <div class="chart-card">
+      <div class="chart-head"><span>SO-H100-DLV · illustrative backfill</span><span>USD / verified GPU-hour</span></div>
+      <div class="chart">
+    <svg viewBox="0 0 1000 320" preserveAspectRatio="none"><polyline points="8.0,231.2 28.9,134.6 49.9,94.4 70.8,113.8 91.7,177.7 112.7,121.2 133.6,112.3 154.6,137.5 175.5,219.3 196.4,162.8 217.4,200.0 238.3,229.7 259.2,165.8 280.2,216.3 301.1,94.4 322.0,158.4 343.0,211.9 363.9,195.5 384.9,200.0 405.8,205.9 426.7,203.0 447.7,180.7 468.6,139.0 489.5,217.8 510.5,124.2 531.4,124.2 552.3,95.9 573.3,170.3 594.2,177.7 615.1,92.9 636.1,214.9 657.0,194.0 678.0,130.1 698.9,94.4 719.8,137.5 740.8,201.5 761.7,183.6 782.6,222.3 803.6,174.7 824.5,149.4 845.4,185.1 866.4,204.4 887.3,176.2 908.3,153.9 929.2,145.0 950.1,179.2 971.1,200.0 992.0,128.6" fill="none" stroke="#213f66" stroke-width="4"/></svg>
+    <div class="axis top">$1.78</div>
+    <div class="axis bottom">$1.58</div>
+    <div class="axis right">time →</div>
+  </div>
+    </div>
+    <div class="note"><b>Note:</b> history is an illustrative backfill around the current snapshot. Real history accrues as the worker persists 5-minute snapshots.</div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">03 · Quality + settlement</div><h2>Settlement-ready is a status, not a vibe.</h2></div>
+    <div class="two">
+      <div class="panel"><h3>VWAP quality metadata</h3><div class="row"><span>admitted_transactions</span><b>12</b></div><div class="row"><span>completed_gpu_hours_24h</span><b>887.7</b></div><div class="row"><span>unique_providers</span><b>12</b></div><div class="row"><span>median_price</span><b>$1.53</b></div><div class="row"><span>price_iqr</span><b>$0.81</b></div><div class="row"><span>median_rental_duration_hours</span><b>12</b></div><div class="row"><span>min_required_verification_tier</span><b>2</b></div><div class="row"><span>confidence_usd</span><b>$0.45</b></div><div class="row"><span>staleness_minutes</span><b>0</b></div><div class="row"><span>carryforward_status</span><b>fresh</b></div><div class="row"><span>exclusion_rate</span><b>33.3%</b></div></div>
+      <div class="panel"><h3>Settlement-readiness checks</h3>
+        <div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Observed</th><th>Threshold</th><th>Status</th></tr></thead><tbody><tr><td class="mono">completed_gpu_hours_24h</td><td class="mono">887.7</td><td class="mono">5000</td><td><span class="status bad">fail</span></td></tr><tr><td class="mono">unique_providers</td><td class="mono">12</td><td class="mono">3</td><td><span class="status good">pass</span></td></tr><tr><td class="mono">top_provider_share</td><td class="mono">0.161</td><td class="mono">&lt;= 0.35</td><td><span class="status good">pass</span></td></tr><tr><td class="mono">top_buyer_provider_pair_share</td><td class="mono">0.161</td><td class="mono">&lt;= 0.25</td><td><span class="status good">pass</span></td></tr><tr><td class="mono">exclusion_rate</td><td class="mono">0.333</td><td class="mono">&lt;= 0.3</td><td><span class="status bad">fail</span></td></tr><tr><td class="mono">clean_data_rights</td><td class="mono">mixed</td><td class="mono">licensed|public_chain</td><td><span class="status bad">fail</span></td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">04 · Wash-trade defenses</div><h2>Fake transactions are the attack. These are the screens.</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Control</th><th>Rule</th><th>Live value</th></tr></thead><tbody><tr><td><b>Counterparty distinctness</b></td><td>Reject self-dealing where buyer == provider</td><td class="mono">16.1%</td></tr><tr><td><b>Provider concentration cap</b></td><td>Hold any provider to ≤35% of post-cap volume</td><td class="mono">16.1%</td></tr><tr><td><b>Top buyer-provider pair</b></td><td>Pair share of volume (cap 25%)</td><td class="mono">16.1%</td></tr></tbody></table></div>
+    <div class="note">Plus: minimum verification tier (L2 telemetry), independently-measured uptime required, minimum rental duration, and a price band at 0.4×–3.0× the transaction-set median to reject below-market wash prints and unit errors.</div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">05 · Sources &amp; provenance</div><h2>Transaction sources, and what's excluded.</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Transaction source</th><th>Rights</th><th>Admitted / seen</th><th>Index use</th></tr></thead><tbody><tr>
+      <td><b>aethir</b> <span class="status info">ref</span></td>
+      <td><span class="status warn">public_reference</span></td>
+      <td class="mono">4 / 4</td>
+      <td>Admitted; promote to licensed for commercial use</td>
+    </tr><tr>
+      <td><b>akash</b> <span class="status info">ref</span></td>
+      <td><span class="status good">public_chain</span></td>
+      <td class="mono">4 / 6</td>
+      <td>Eligible for component publication</td>
+    </tr><tr>
+      <td><b>ionet</b> <span class="status info">ref</span></td>
+      <td><span class="status warn">public_reference</span></td>
+      <td class="mono">4 / 5</td>
+      <td>Admitted; promote to licensed for commercial use</td>
+    </tr></tbody></table></div>
+    <div style="height:16px"></div>
+    <div class="table-wrap"><table><thead><tr><th>Excluded source</th><th>Rights</th><th></th><th>Why excluded</th></tr></thead><tbody><tr>
+      <td><b>Vast.ai</b></td>
+      <td><span class="status bad">restricted</span></td>
+      <td class="mono">excluded</td>
+      <td>Excluded — API exposes offers/asks, not settled transactions</td>
+    </tr><tr>
+      <td><b>Render Network</b></td>
+      <td><span class="status warn">public_reference</span></td>
+      <td class="mono">excluded</td>
+      <td>Excluded — priced in OBh, not USD/GPU-hour</td>
+    </tr><tr>
+      <td><b>Web2 clouds (AWS / Azure / GCP / CoreWeave / Lambda)</b></td>
+      <td><span class="status warn">public_reference</span></td>
+      <td class="mono">excluded</td>
+      <td>Excluded — published list prices, not settled transactions</td>
+    </tr></tbody></table></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">06 · Exclusions</div><h2>Rejected records are logged, never hidden.</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Source</th><th>Kind</th><th>Reason</th><th>Detail</th></tr></thead><tbody><tr><td class="mono">vast</td><td class="mono">offer</td><td><span class="status bad">offers_not_transactions</span></td><td>Vast.ai publishes 20 on-demand H100 offer(s) via the public bundles API, not settled rentals; offers are not transacted activity and are not admitted (ToS also restricts redistribution).</td></tr><tr><td class="mono">render</td><td class="mono">offer</td><td><span class="status bad">unit_not_usd_per_gpu_hour</span></td><td>Render bills in OBh (Octane Benchmark Hours) via burn-mint, not USD per H100 GPU-hour; no defensible normalization to the bucket unit.</td></tr><tr><td class="mono">web2-clouds</td><td class="mono">anchor</td><td><span class="status bad">list_prices_not_transactions</span></td><td>AWS/Azure/GCP/CoreWeave/Lambda publish posted list rates, not settled rental transactions; no public Web2 transaction feed exists, so they are not admitted.</td></tr><tr><td class="mono">akash</td><td class="mono">completed_rental</td><td><span class="status bad">below_min_verification_tier</span></td><td>tier 1 &lt; required 2</td></tr><tr><td class="mono">akash</td><td class="mono">completed_rental</td><td><span class="status bad">counterparty_not_distinct</span></td><td>buyer and provider are the same actor (wash trade)</td></tr><tr><td class="mono">ionet</td><td class="mono">completed_rental</td><td><span class="status bad">rental_too_short</span></td><td>0.2h &lt; 0.5h</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">07 · Warnings &amp; governance</div><h2>The output explains itself.</h2></div>
+    <div class="two">
+      <div class="panel"><h3>Warnings</h3><ul class="warn-list"><li>benchmark_is_completed_rental_transactions_only</li><li>offers_and_list_prices_are_not_admitted</li><li>commercial_publication_requires_source_rights</li><li>contains_reference_snapshot_data_not_live_first_party</li></ul></div>
+      <div class="panel"><h3>Governance</h3>
+        <div class="row"><span>methodology_version</span><b>0.2.0</b></div>
+        <div class="row"><span>change_policy</span><b>14_day_notice_for_material_changes</b></div>
+        <div class="row"><span>emergency_policy</span><b>immediate_disclosure_and_post_hoc_review</b></div>
+        <div class="row"><span>restatement_policy</span><b>preserve_original_and_revised_values</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="section-num">08 · Pyth-ready payload</div><h2>Designed for the publisher path, unsigned in MVP.</h2></div>
+    <pre>{
+  "feed_id": "SO-H100-DLV-v0.2.0",
+  "price": 167837147,
+  "conf": 44960000,
+  "expo": -8,
+  "publish_time": 1780621683,
+  "prev_price": null,
+  "prev_conf": null,
+  "prev_publish_time": null,
+  "staleness_minutes": 0,
+  "carryforward_status": "fresh",
+  "settlement_ready": false,
+  "methodology_version": "0.2.0",
+  "publisher_signature": "0x_unsigned_mvp_testnet"
+}</pre>
+  </section>
+
+  <footer>Silicon Oracle · SO-H100-v0.2.0 · transactions-only · dashboard_api_only · settlement_ready=false · reference-snapshot data where live first-party pull was unavailable</footer>
+</div></body></html>

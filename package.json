@@ -1,0 +1,14 @@
+{
+  "name": "silicon-oracle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Silicon Oracle — AI compute price benchmark stack (H100 80GB NA on-demand). MVP component-series engine: DLV, W2A, VOI, DDS.",
+  "engines": { "node": ">=22.6.0" },
+  "scripts": {
+    "snapshot": "node --experimental-strip-types apps/cli/generate-snapshot.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "keywords": ["oracle", "vwap", "gpu", "h100", "depin", "benchmark", "index"],
+  "license": "UNLICENSED"
+}

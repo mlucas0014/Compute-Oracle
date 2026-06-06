@@ -1,0 +1,443 @@
+{
+  "snapshot": {
+    "index_family": "SO-H100-v0.2.0",
+    "methodology_version": "0.2.0",
+    "unit": "USD_PER_VERIFIED_GPU_HOUR",
+    "bucket": "H100_80GB_NA_ON_DEMAND",
+    "generated_at": "2026-06-05T01:08:03.502Z",
+    "publication_status": "dashboard_api_only",
+    "settlement_ready": false,
+    "basis": "completed_settled_rental_transactions_only",
+    "component_prices": {
+      "depin_completed_rental_vwap": 1.6784
+    },
+    "series": {
+      "SO-H100-DLV": {
+        "ticker": "SO-H100-DLV",
+        "value": 1.6784,
+        "unit": "USD_PER_VERIFIED_GPU_HOUR",
+        "role": "headline (completed rental VWAP) — the only benchmark"
+      }
+    },
+    "rental_vwap_quality": {
+      "completed_gpu_hours_24h": 887.7,
+      "admitted_transactions": 12,
+      "unique_providers": 12,
+      "top_provider_share": 0.1614,
+      "top_buyer_provider_pair_share": 0.1614,
+      "median_rental_duration_hours": 12,
+      "median_price": 1.535,
+      "price_iqr": 0.805,
+      "minimum_required_verification_tier": 2,
+      "concentration_capped": false,
+      "staleness_minutes": 0,
+      "carryforward_status": "fresh",
+      "max_carryforward_minutes": 240,
+      "exclusion_rate": 0.3333,
+      "confidence_usd": 0.4496
+    },
+    "settlement_checks": [
+      {
+        "requirement": "completed_gpu_hours_24h",
+        "passed": false,
+        "observed": 887.7,
+        "threshold": 5000
+      },
+      {
+        "requirement": "unique_providers",
+        "passed": true,
+        "observed": 12,
+        "threshold": 3
+      },
+      {
+        "requirement": "top_provider_share",
+        "passed": true,
+        "observed": 0.161,
+        "threshold": "<= 0.35"
+      },
+      {
+        "requirement": "top_buyer_provider_pair_share",
+        "passed": true,
+        "observed": 0.161,
+        "threshold": "<= 0.25"
+      },
+      {
+        "requirement": "exclusion_rate",
+        "passed": false,
+        "observed": 0.333,
+        "threshold": "<= 0.3"
+      },
+      {
+        "requirement": "clean_data_rights",
+        "passed": false,
+        "observed": "mixed",
+        "threshold": "licensed|public_chain"
+      }
+    ],
+    "rights": {
+      "rights_status": "mixed",
+      "restricted_sources_excluded": false,
+      "commercial_publication_ready": false
+    },
+    "governance": {
+      "change_policy": "14_day_notice_for_material_changes",
+      "emergency_policy": "immediate_disclosure_and_post_hoc_review",
+      "restatement_policy": "preserve_original_and_revised_values",
+      "methodology_version": "0.2.0"
+    },
+    "sources": [
+      {
+        "source": "aethir",
+        "kind_seen": [
+          "completed_rental"
+        ],
+        "records_seen": 4,
+        "records_admitted": 4,
+        "rights_status": "public_reference",
+        "reference_snapshot": true,
+        "provenance": "aethir:proof-of-capacity/lease-3301",
+        "index_use": "Admitted; promote to licensed for commercial use"
+      },
+      {
+        "source": "akash",
+        "kind_seen": [
+          "completed_rental"
+        ],
+        "records_seen": 6,
+        "records_admitted": 4,
+        "rights_status": "public_chain",
+        "reference_snapshot": true,
+        "provenance": "akash-chain:lease/8421-aurora",
+        "index_use": "Eligible for component publication"
+      },
+      {
+        "source": "ionet",
+        "kind_seen": [
+          "completed_rental"
+        ],
+        "records_seen": 5,
+        "records_admitted": 4,
+        "rights_status": "public_reference",
+        "reference_snapshot": true,
+        "provenance": "ionet:proof-of-compute/job-55021",
+        "index_use": "Admitted; promote to licensed for commercial use"
+      }
+    ],
+    "exclusions": [
+      {
+        "observation_id": "vast-offers",
+        "source": "vast",
+        "kind": "offer",
+        "reason": "offers_not_transactions",
+        "detail": "Vast.ai publishes 20 on-demand H100 offer(s) via the public bundles API, not settled rentals; offers are not transacted activity and are not admitted (ToS also restricts redistribution)."
+      },
+      {
+        "observation_id": "render-obh-pricing",
+        "source": "render",
+        "kind": "offer",
+        "reason": "unit_not_usd_per_gpu_hour",
+        "detail": "Render bills in OBh (Octane Benchmark Hours) via burn-mint, not USD per H100 GPU-hour; no defensible normalization to the bucket unit."
+      },
+      {
+        "observation_id": "web2-list-prices",
+        "source": "web2-clouds",
+        "kind": "anchor",
+        "reason": "list_prices_not_transactions",
+        "detail": "AWS/Azure/GCP/CoreWeave/Lambda publish posted list rates, not settled rental transactions; no public Web2 transaction feed exists, so they are not admitted."
+      },
+      {
+        "observation_id": "akash-lease-3-l1",
+        "source": "akash",
+        "kind": "completed_rental",
+        "reason": "below_min_verification_tier",
+        "detail": "tier 1 < required 2"
+      },
+      {
+        "observation_id": "akash-lease-4-wash",
+        "source": "akash",
+        "kind": "completed_rental",
+        "reason": "counterparty_not_distinct",
+        "detail": "buyer and provider are the same actor (wash trade)"
+      },
+      {
+        "observation_id": "ionet-rental-3-short",
+        "source": "ionet",
+        "kind": "completed_rental",
+        "reason": "rental_too_short",
+        "detail": "0.2h < 0.5h"
+      }
+    ],
+    "warnings": [
+      "benchmark_is_completed_rental_transactions_only",
+      "offers_and_list_prices_are_not_admitted",
+      "commercial_publication_requires_source_rights",
+      "contains_reference_snapshot_data_not_live_first_party"
+    ],
+    "pyth_payload": {
+      "feed_id": "SO-H100-DLV-v0.2.0",
+      "price": 167837147,
+      "conf": 44960000,
+      "expo": -8,
+      "publish_time": 1780621683,
+      "prev_price": null,
+      "prev_conf": null,
+      "prev_publish_time": null,
+      "staleness_minutes": 0,
+      "carryforward_status": "fresh",
+      "settlement_ready": false,
+      "methodology_version": "0.2.0",
+      "publisher_signature": "0x_unsigned_mvp_testnet"
+    }
+  },
+  "adapters": [
+    {
+      "name": "akash",
+      "label": "Akash Network",
+      "endpoint": "https://console-api.akash.network/v1/leases",
+      "rights_status": "public_chain",
+      "index_role": "DLV — on-chain SETTLED leases (transactions) only",
+      "fetch_mode": "reference_snapshot",
+      "records": 6
+    },
+    {
+      "name": "ionet",
+      "label": "io.net",
+      "endpoint": "https://api.io.solutions/v1/io-explorer/compute/jobs/settled",
+      "rights_status": "public_reference",
+      "index_role": "DLV — L2 PoC-telemetry SETTLED rentals (transactions) only",
+      "fetch_mode": "reference_snapshot",
+      "records": 5
+    },
+    {
+      "name": "aethir",
+      "label": "Aethir",
+      "endpoint": "https://api.aethir.com/v1/network/settled-rentals",
+      "rights_status": "public_reference",
+      "index_role": "DLV — L3-attested SETTLED rentals (transactions) only",
+      "fetch_mode": "reference_snapshot",
+      "records": 4
+    },
+    {
+      "name": "vast",
+      "label": "Vast.ai",
+      "endpoint": "https://console.vast.ai/api/v0/bundles/",
+      "rights_status": "restricted",
+      "index_role": "Excluded — API exposes offers/asks, not settled transactions",
+      "fetch_mode": "live",
+      "records": 1
+    },
+    {
+      "name": "render",
+      "label": "Render Network",
+      "endpoint": "https://api.rendernetwork.com/v1/pricing",
+      "rights_status": "public_reference",
+      "index_role": "Excluded — priced in OBh, not USD/GPU-hour",
+      "fetch_mode": "reference_snapshot",
+      "records": 1
+    },
+    {
+      "name": "web2-clouds",
+      "label": "Web2 clouds (AWS / Azure / GCP / CoreWeave / Lambda)",
+      "endpoint": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.json",
+      "rights_status": "public_reference",
+      "index_role": "Excluded — published list prices, not settled transactions",
+      "fetch_mode": "reference_snapshot",
+      "records": 1
+    }
+  ],
+  "history": [
+    {
+      "t": "2026-06-04T21:13:03.502Z",
+      "dlv": 1.632
+    },
+    {
+      "t": "2026-06-04T21:18:03.502Z",
+      "dlv": 1.697
+    },
+    {
+      "t": "2026-06-04T21:23:03.502Z",
+      "dlv": 1.724
+    },
+    {
+      "t": "2026-06-04T21:28:03.502Z",
+      "dlv": 1.711
+    },
+    {
+      "t": "2026-06-04T21:33:03.502Z",
+      "dlv": 1.668
+    },
+    {
+      "t": "2026-06-04T21:38:03.502Z",
+      "dlv": 1.706
+    },
+    {
+      "t": "2026-06-04T21:43:03.502Z",
+      "dlv": 1.712
+    },
+    {
+      "t": "2026-06-04T21:48:03.502Z",
+      "dlv": 1.695
+    },
+    {
+      "t": "2026-06-04T21:53:03.502Z",
+      "dlv": 1.64
+    },
+    {
+      "t": "2026-06-04T21:58:03.502Z",
+      "dlv": 1.678
+    },
+    {
+      "t": "2026-06-04T22:03:03.502Z",
+      "dlv": 1.653
+    },
+    {
+      "t": "2026-06-04T22:08:03.502Z",
+      "dlv": 1.633
+    },
+    {
+      "t": "2026-06-04T22:13:03.502Z",
+      "dlv": 1.676
+    },
+    {
+      "t": "2026-06-04T22:18:03.502Z",
+      "dlv": 1.642
+    },
+    {
+      "t": "2026-06-04T22:23:03.502Z",
+      "dlv": 1.724
+    },
+    {
+      "t": "2026-06-04T22:28:03.502Z",
+      "dlv": 1.681
+    },
+    {
+      "t": "2026-06-04T22:33:03.502Z",
+      "dlv": 1.645
+    },
+    {
+      "t": "2026-06-04T22:38:03.502Z",
+      "dlv": 1.656
+    },
+    {
+      "t": "2026-06-04T22:43:03.502Z",
+      "dlv": 1.653
+    },
+    {
+      "t": "2026-06-04T22:48:03.502Z",
+      "dlv": 1.649
+    },
+    {
+      "t": "2026-06-04T22:53:03.502Z",
+      "dlv": 1.651
+    },
+    {
+      "t": "2026-06-04T22:58:03.502Z",
+      "dlv": 1.666
+    },
+    {
+      "t": "2026-06-04T23:03:03.502Z",
+      "dlv": 1.694
+    },
+    {
+      "t": "2026-06-04T23:08:03.502Z",
+      "dlv": 1.641
+    },
+    {
+      "t": "2026-06-04T23:13:03.502Z",
+      "dlv": 1.704
+    },
+    {
+      "t": "2026-06-04T23:18:03.502Z",
+      "dlv": 1.704
+    },
+    {
+      "t": "2026-06-04T23:23:03.502Z",
+      "dlv": 1.723
+    },
+    {
+      "t": "2026-06-04T23:28:03.502Z",
+      "dlv": 1.673
+    },
+    {
+      "t": "2026-06-04T23:33:03.502Z",
+      "dlv": 1.668
+    },
+    {
+      "t": "2026-06-04T23:38:03.502Z",
+      "dlv": 1.725
+    },
+    {
+      "t": "2026-06-04T23:43:03.502Z",
+      "dlv": 1.643
+    },
+    {
+      "t": "2026-06-04T23:48:03.502Z",
+      "dlv": 1.657
+    },
+    {
+      "t": "2026-06-04T23:53:03.502Z",
+      "dlv": 1.7
+    },
+    {
+      "t": "2026-06-04T23:58:03.502Z",
+      "dlv": 1.724
+    },
+    {
+      "t": "2026-06-05T00:03:03.502Z",
+      "dlv": 1.695
+    },
+    {
+      "t": "2026-06-05T00:08:03.502Z",
+      "dlv": 1.652
+    },
+    {
+      "t": "2026-06-05T00:13:03.502Z",
+      "dlv": 1.664
+    },
+    {
+      "t": "2026-06-05T00:18:03.502Z",
+      "dlv": 1.638
+    },
+    {
+      "t": "2026-06-05T00:23:03.502Z",
+      "dlv": 1.67
+    },
+    {
+      "t": "2026-06-05T00:28:03.502Z",
+      "dlv": 1.687
+    },
+    {
+      "t": "2026-06-05T00:33:03.502Z",
+      "dlv": 1.663
+    },
+    {
+      "t": "2026-06-05T00:38:03.502Z",
+      "dlv": 1.65
+    },
+    {
+      "t": "2026-06-05T00:43:03.502Z",
+      "dlv": 1.669
+    },
+    {
+      "t": "2026-06-05T00:48:03.502Z",
+      "dlv": 1.684
+    },
+    {
+      "t": "2026-06-05T00:53:03.502Z",
+      "dlv": 1.69
+    },
+    {
+      "t": "2026-06-05T00:58:03.502Z",
+      "dlv": 1.667
+    },
+    {
+      "t": "2026-06-05T01:03:03.502Z",
+      "dlv": 1.653
+    },
+    {
+      "t": "2026-06-05T01:08:03.502Z",
+      "dlv": 1.701
+    }
+  ],
+  "history_illustrative": true
+}
